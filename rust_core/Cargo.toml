@@ -1,0 +1,19 @@
+[package]
+name = "quant_rust"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "quant_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py310"] }
+chrono = { version = "0.4", features = ["serde"] }
+rayon = "1.10"
+ahash = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
