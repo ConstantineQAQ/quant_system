@@ -1,0 +1,44 @@
+[project]
+name = "quant_system"
+version = "0.1.0"
+description = "AI 量化交易系统 - Phase 1"
+requires-python = ">=3.10"
+dependencies = [
+    "akshare>=1.12.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "duckdb>=0.10.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "loguru>=0.7.0",
+    "tqdm>=4.65.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.15.0",
+    "scipy>=1.10.0",
+    "apscheduler>=3.10.0",
+]
+
+[project.optional-dependencies]
+research = [
+    "lightgbm>=4.0.0",
+    "scikit-learn>=1.3.0",
+    "jupyter>=1.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "data_layer*", "backtest*", "strategy*", "risk_manager*", "execution*", "portfolio*", "monitoring*", "research*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
